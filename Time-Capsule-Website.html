@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIME CAPSULE — Store your memories today and open them in the future.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon: #5A1B13;
+      --maroon-dark: #42120C;
+      --gold: #ECC042;
+      --cream: #FDF6E7;
+      --cream-dark: #F3E8D2;
+      --ink: #241916;
+      --ink-muted: #5F524C;
+      --border: #D9CCB8;
+      --white: #FFFFFF;
+      --shadow-sm: 0 2px 8px rgba(36, 25, 22, 0.08);
+      --shadow-md: 0 10px 25px rgba(36, 25, 22, 0.14);
+      --shadow-lg: 0 20px 45px rgba(36, 25, 22, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .font-display {
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .font-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: var(--maroon);
+      color: var(--white);
+      padding: 2.25rem 1.5rem 1.15rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .brand-title {
+      font-family: 'Anton', sans-serif;
+      color: var(--gold);
+      font-size: clamp(3.1rem, 8vw, 5.2rem);
+      line-height: 0.92;
+      letter-spacing: 0.025em;
+      text-transform: uppercase;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    .brand-title:hover {
+      text-shadow: 0 4px 18px rgba(236, 192, 66, 0.35);
+    }
+
+    .brand-tagline {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.05rem, 2.3vw, 1.38rem);
+      color: #F7EFE2;
+      margin-top: 0.35rem;
+      margin-bottom: 1.45rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-bar {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(0.9rem, 3vw, 2.6rem);
+      flex-wrap: wrap;
+      position: relative;
+      padding: 0 3.2rem;
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      color: #F7EFE2;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 0.35rem 0.15rem;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--gold);
+    }
+
+    .nav-link.active {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -3px;
+      height: 2.5px;
+      background-color: var(--gold);
+      border-radius: 2px;
+    }
+
+    .nav-actions {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .cart-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(236, 192, 66, 0.45);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 0.28rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+    }
+
+    .cart-pill:hover {
+      background: var(--gold);
+      color: var(--maroon);
+    }
+
+    .profile-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--white);
+      border: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      position: relative;
+    }
+
+    .profile-btn:hover {
+      transform: scale(1.06);
+      border-color: var(--gold);
+    }
+
+    .profile-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: var(--maroon);
+    }
+
+    .profile-badge {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #2E8B57;
+      border: 2px solid var(--maroon);
+      display: none;
+    }
+
+    .profile-badge.logged-in {
+      display: block;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 435px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      overflow: hidden;
+      background-color: #261D17;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      filter: brightness(0.68) contrast(1.06) sepia(0.14);
+      transform: scale(1.02);
+      transition: transform 8s ease;
+    }
+
+    .hero:hover .hero-bg {
+      transform: scale(1.05);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(22, 15, 11, 0.36) 0%, rgba(22, 15, 11, 0.68) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 3rem 1.5rem;
+      max-width: 840px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.65rem, 6.2vw, 4.35rem);
+      font-weight: 700;
+      line-height: 1.06;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
+      margin-bottom: 0.45rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.7vw, 1.65rem);
+      color: #F7EFE2;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+      margin-bottom: 1.75rem;
+    }
+
+    .make-own-btn {
+      background-color: var(--white);
+      color: var(--ink);
+      border: none;
+      border-radius: 999px;
+      padding: 0.9rem 2.2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      transition: all 0.22s ease;
+    }
+
+    .make-own-btn:hover {
+      background-color: var(--gold);
+      color: var(--maroon-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+    }
+
+    .make-own-btn span.plus {
+      font-size: 1.45rem;
+      line-height: 1;
+      font-weight: 400;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2.75rem 1.5rem 4rem;
+    }
+
+    /* 3-Column Gallery Grid */
+    .gallery-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.35rem;
+    }
+
+    @media (max-width: 920px) {
+      .gallery-columns {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .nav-actions {
+        position: static;
+        transform: none;
+      }
+    }
+
+    .wing-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px solid var(--maroon);
+      margin-bottom: 1.4rem;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .wing-header:hover {
+      opacity: 0.85;
+    }
+
+    .wing-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.72rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .wing-arrow {
+      font-size: 1.35rem;
+      color: var(--ink);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .wing-header:hover .wing-arrow {
+      transform: translateX(4px);
+      color: var(--maroon);
+    }
+
+    .wing-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1.65rem;
+    }
+
+    /* Memory Card */
+    .memory-card {
+      cursor: pointer;
+      transition: transform 0.22s ease;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .memory-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 22px;
+      overflow: hidden;
+      background-color: #E7DAC4;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(90, 27, 19, 0.08);
+    }
+
+    .memory-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      transition: transform 0.4s ease;
+    }
+
+    .memory-card:hover .memory-photo {
+      transform: scale(1.04);
+    }
+
+    /* Quick Photo Swap Button on Card Hover */
+    .swap-photo-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(36, 25, 22, 0.72);
+      color: var(--gold);
+      border: 1px solid rgba(236, 192, 66, 0.6);
+      border-radius: 999px;
+      padding: 0.32rem 0.7rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.2s ease, background 0.2s ease;
+      z-index: 5;
+    }
+
+    .memory-photo-wrap:hover .swap-photo-btn {
+      opacity: 1;
+    }
+
+    .swap-photo-btn:hover {
+      background: var(--maroon);
+      color: var(--white);
+    }
+
+    /* Sealed Time Capsule Overlay */
+    .capsule-sealed-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(66, 18, 12, 0.86);
+      backdrop-filter: blur(8px);
+      color: var(--cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.25rem;
+    }
+
+    .capsule-sealed-badge {
+      background: var(--gold);
+      color: var(--maroon-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .memory-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.65rem;
+      padding: 0 0.2rem;
+    }
+
+    .uploader-info {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.86rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .uploader-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .uploader-avatar svg {
+      width: 15px;
+      height: 15px;
+      fill: var(--white);
+    }
+
+    .heart-btn {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      cursor: pointer;
+      padding: 0.2rem 0.4rem;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .heart-btn:hover, .heart-btn.liked {
+      color: #B92B27;
+      background: rgba(185, 43, 39, 0.08);
+    }
+
+    /* Filter Bar for Collections / All Views */
+    .section-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill-btn {
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 0.48rem 1.05rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--maroon);
+      color: var(--maroon);
+    }
+
+    .pill-btn.active {
+      background: var(--maroon);
+      color: var(--gold);
+      border-color: var(--maroon);
+    }
+
+    .search-input {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.5rem 1.1rem;
+      font-size: 0.88rem;
+      min-width: 240px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--maroon);
+    }
+
+    /* Subpage Cards & Grids */
+    .page-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .page-header h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      color: var(--maroon);
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .card-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.65rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--maroon);
+      background: var(--cream-dark);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+      align-self: flex-start;
+    }
+
+    .btn-primary {
+      background: var(--maroon);
+      color: var(--gold);
+      border: none;
+      border-radius: 8px;
+      padding: 0.72rem 1.35rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--maroon-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--maroon);
+      border: 1.5px solid var(--maroon);
+      border-radius: 8px;
+      padding: 0.65rem 1.25rem;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      text-decoration: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--maroon);
+      color: var(--white);
+    }
+
+    /* Contact Section Highlight */
+    .contact-highlight-card {
+      background: var(--maroon);
+      color: var(--cream);
+      border-radius: 16px;
+      padding: 2.25rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .phone-banner {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .phone-number-display {
+      font-family: 'Anton', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.72rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--maroon);
+      box-shadow: 0 0 0 3px rgba(90, 27, 19, 0.1);
+    }
+
+    /* Modal System */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 14, 11, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      animation: modalPop 0.22s ease;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.15rem;
+      right: 1.15rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: var(--maroon);
+      color: var(--white);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--maroon-dark);
+      color: #E7DAC4;
+      padding: 2.75rem 1.5rem 2rem;
+      margin-top: auto;
+      border-top: 3px solid var(--gold);
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .footer-brand {
+      font-family: 'Anton', sans-serif;
+      color: var(--gold);
+      font-size: 1.75rem;
+      letter-spacing: 0.03em;
+    }
+
+    .footer-contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(236, 192, 66, 0.4);
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .footer-contact-pill:hover {
+      background: var(--gold);
+      color: var(--maroon-dark);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--maroon);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.85rem 1.35rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      z-index: 200;
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.28s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden file input for quick photo swap on any homepage card -->
+  <input type="file" id="quick-swap-input" accept="image/*" class="hidden" onchange="handleQuickSwapFile(event)" />
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand-title" onclick="navigate('home')">TIME CAPSULE</div>
+    <p class="brand-tagline">Store your memories today and open them in the future.</p>
+
+    <nav class="nav-bar" aria-label="Main Navigation">
+      <button class="nav-link active" data-page="home" onclick="navigate('home')">HOME</button>
+      <button class="nav-link" data-page="about" onclick="navigate('about')">ABOUT</button>
+      <button class="nav-link" data-page="collections" onclick="navigate('collections')">COLLECTIONS</button>
+      <button class="nav-link" data-page="events" onclick="navigate('events')">EVENTS</button>
+      <button class="nav-link" data-page="blog" onclick="navigate('blog')">BLOG</button>
+      <button class="nav-link" data-page="shop" onclick="navigate('shop')">SHOP</button>
+      <button class="nav-link" data-page="contact" onclick="navigate('contact')">CONTACT</button>
+
+      <div class="nav-actions">
+        <button id="cart-indicator" class="cart-pill hidden" onclick="openCartModal()" title="View Capsule Bag">
+          <span>Bag</span> (<span id="cart-count">0</span>)
+        </button>
+        <button class="profile-btn" onclick="openProfileModal()" title="Curator Profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/>
+          </svg>
+          <span id="profile-badge" class="profile-badge"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section id="hero-banner" class="hero">
+    <img
+      class="hero-bg"
+      src="https://images.unsplash.com/photo-1577720643272-265f09367456?auto=format&fit=crop&w=1800&q=85"
+      alt="Gallery wall displaying ornate gold-framed classical paintings with museum plaques"
+    />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">A Gallery of Memories</h1>
+      <p class="hero-subtitle">Upload, explore, and relive moments</p>
+      <button class="make-own-btn" onclick="openCreateModal()">
+        <span class="plus">+</span>
+        <span>Make Your Own</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- DYNAMIC MAIN CONTENT -->
+  <main id="app-content"></main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">TIME CAPSULE</div>
+        <p style="font-size: 0.85rem; opacity: 0.85; margin-top: 0.2rem;">
+          Digital &amp; Archival Memory Preservation Museum &bull; Open Daily
+        </p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;">
+        <a href="tel:09176840515" class="footer-contact-pill">
+          <span>&#9742;</span>
+          <span>Curator Desk: 09176840515</span>
+        </a>
+        <button class="btn-outline" style="border-color: var(--gold); color: var(--gold);" onclick="navigate('contact')">
+          Contact &amp; Inquiries
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: MAKE YOUR OWN TIME CAPSULE -->
+  <div id="create-modal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'create-modal')">
+    <div class="modal-dialog">
+      <button class="modal-close" onclick="closeModal('create-modal')" aria-label="Close">&times;</button>
+      <span class="card-tag">Curate a Memory</span>
+      <h2 class="font-serif" style="font-size: 2rem; color: var(--maroon); margin-bottom: 0.35rem;">Make Your Own Time Capsule</h2>
+      <p style="color: var(--ink-muted); font-size: 0.9rem; margin-bottom: 1.35rem;">
+        Preserve a photograph in the gallery today, or seal it until a future date.
+      </p>
+
+      <form id="create-memory-form" onsubmit="handleCreateMemory(event)">
+        <div class="grid-2" style="gap: 1rem;">
+          <div class="form-group">
+            <label for="mem-username">Your Handle</label>
+            <input id="mem-username" class="form-control" type="text" placeholder="@nhckjshua" required />
+          </div>
+          <div class="form-group">
+            <label for="mem-wing">Gallery Wing</label>
+            <select id="mem-wing" class="form-control">
+              <option value="Old Masters">Old Masters</option>
+              <option value="Modern Art">Modern Art</option>
+              <option value="Old Celebrations">Old Celebrations</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="mem-title">Memory Title</label>
+          <input id="mem-title" class="form-control" type="text" placeholder="e.g., Mirror Snapshot" required />
+        </div>
+
+        <div class="form-group">
+          <label for="mem-file">Upload Photograph</label>
+          <input id="mem-file" class="form-control" type="file" accept="image/*" onchange="handleFilePreview(event)" required />
+        </div>
+
+        <div id="preview-box" class="hidden" style="margin-bottom: 1rem;">
+          <img id="mem-preview-img" src="" alt="Preview" style="width: 100%; max-height: 210px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border);" />
+        </div>
+
+        <div class="form-group">
+          <label for="mem-story">Story / Note to Your Future Self</label>
+          <textarea id="mem-story" class="form-control" rows="3" placeholder="Write what you remember about this moment..." required></textarea>
+        </div>
+
+        <div class="grid-2" style="gap: 1rem;">
+          <div class="form-group">
+            <label for="mem-year">Year Captured</label>
+            <input id="mem-year" class="form-control" type="text" value="2026" required />
+          </div>
+          <div class="form-group">
+            <label for="mem-unlock">Time Capsule Seal (Optional)</label>
+            <input id="mem-unlock" class="form-control" type="date" />
+            <small style="color: var(--ink-muted); font-size: 0.75rem;">Leave blank to exhibit immediately, or pick a future date to lock.</small>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem;">
+          <button type="button" class="btn-outline" onclick="closeModal('create-modal')">Cancel</button>
+          <button type="submit" class="btn-primary">Preserve in Gallery</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: MEMORY DETAIL VIEWER -->
+  <div id="detail-modal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'detail-modal')">
+    <div class="modal-dialog" id="detail-modal-body"></div>
+  </div>
+
+  <!-- MODAL: PROFILE / CURATOR PASS -->
+  <div id="profile-modal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'profile-modal')">
+    <div class="modal-dialog" style="max-width: 440px;">
+      <button class="modal-close" onclick="closeModal('profile-modal')" aria-label="Close">&times;</button>
+      <span class="card-tag">Curator Pass</span>
+      <h2 class="font-serif" style="font-size: 1.85rem; color: var(--maroon); margin-bottom: 0.4rem;">Your Gallery Identity</h2>
+      <p style="color: var(--ink-muted); font-size: 0.88rem; margin-bottom: 1.25rem;">
+        Sign in with a curator handle to tag your uploaded memories and manage sealed capsules.
+      </p>
+      <form onsubmit="saveProfile(event)">
+        <div class="form-group">
+          <label for="profile-handle-input">Curator Handle</label>
+          <input id="profile-handle-input" class="form-control" type="text" placeholder="@nhckjshua" required />
+        </div>
+        <div class="form-group">
+          <label for="profile-bio-input">Archival Motto</label>
+          <input id="profile-bio-input" class="form-control" type="text" placeholder="Preserving everyday moments and milestones." />
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%;">Save Curator Pass</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SHOPPING BAG -->
+  <div id="cart-modal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'cart-modal')">
+    <div class="modal-dialog" style="max-width: 480px;">
+      <button class="modal-close" onclick="closeModal('cart-modal')" aria-label="Close">&times;</button>
+      <span class="card-tag">Museum Gift Shop</span>
+      <h2 class="font-serif" style="font-size: 1.85rem; color: var(--maroon); margin-bottom: 1rem;">Your Capsule Bag</h2>
+      <div id="cart-items-container"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // Your 6 personal photos mapped to the 3 homepage wings
+    const DEFAULT_MEMORIES = [
+      // Old Masters
+      {
+        id: "mem-1",
+        wing: "Old Masters",
+        title: "Mirror Selfie & Butterfly Sticker",
+        username: "@nhckjshua",
+        year: "2026",
+        image: "5ee7e2ba-f5fd-4eef-a68e-ee97bd1ff4f2.jpg",
+        story: "A candid mirror snapshot at home with the butterfly decal on the glass.",
+        likes: 54,
+        liked: false,
+        unlockDate: ""
+      },
+      {
+        id: "mem-2",
+        wing: "Old Masters",
+        title: "Glance Outside the Gate",
+        username: "@giu",
+        year: "2026",
+        image: "631686393_1496380758496868_5125398924045588397_n.jpg",
+        story: "Caught mid-conversation outdoors in a crisp white tee.",
+        likes: 41,
+        liked: false,
+        unlockDate: ""
+      },
+      // Modern Art
+      {
+        id: "mem-3",
+        wing: "Modern Art",
+        title: "Evening Lights & Maroon Top",
+        username: "@ethanjxm3s",
+        year: "2026",
+        image: "591627250_1355576432191471_1687188027306404283_n.jpg",
+        story: "Warm string lights glowing overhead during a relaxed evening hangout.",
+        likes: 63,
+        liked: false,
+        unlockDate: ""
+      },
+      {
+        id: "mem-4",
+        wing: "Modern Art",
+        title: "Cozy Blanket Nap",
+        username: "@jaxnezh",
+        year: "2026",
+        image: "755514169_1026990696368068_4059113193334092036_n.jpg",
+        story: "Wrapped up in a patterned blanket—pure rest mode captured on camera.",
+        likes: 49,
+        liked: false,
+        unlockDate: ""
+      },
+      // Old Celebrations
+      {
+        id: "mem-5",
+        wing: "Old Celebrations",
+        title: "Ticket to Quezon — RSPC 2027 Squad",
+        username: "@jillzey",
+        year: "2026",
+        image: "851899018_3224556211075316_6404511413400858613_n.jpg",
+        story: "Celebrating our RSPC 2027 milestone together under the campus trees with medals and certificates.",
+        likes: 88,
+        liked: false,
+        unlockDate: ""
+      },
+      {
+        id: "mem-6",
+        wing: "Old Celebrations",
+        title: "After-School Uniform Portrait",
+        username: "@gabxcabz",
+        year: "2026",
+        image: "1c6d241f-748a-40c1-951d-da96d72b9a1e.jpg",
+        story: "Still in school uniform with the high school lanyard after a long day.",
+        likes: 58,
+        liked: false,
+        unlockDate: ""
+      }
+    ];
+
+    const EVENTS_DATA = [
+      {
+        id: "ev-1",
+        date: "DECEMBER 20, 2026 • 6:00 PM",
+        title: "Winter Solstice Capsule Sealing Night",
+        location: "Main Rotunda & Livestream",
+        desc: "Bring letters, polaroids, and voice notes to seal into our 2036 decade vault alongside fellow archivists.",
+        rsvped: false
+      },
+      {
+        id: "ev-2",
+        date: "JANUARY 15, 2027 • 4:00 PM",
+        title: "Analog Film & Disposable Camera Workshop",
+        location: "Old Masters East Wing",
+        desc: "Learn how to digitize 35mm negatives and preserve fading family prints for the next century.",
+        rsvped: false
+      },
+      {
+        id: "ev-3",
+        date: "FEBRUARY 14, 2027 • 7:30 PM",
+        title: "Old Celebrations: Live Capsule Unsealing",
+        location: "Celebration Hall",
+        desc: "An intimate evening reading newly unlocked celebration capsules from past years.",
+        rsvped: false
+      }
+    ];
+
+    const BLOG_POSTS = [
+      {
+        tag: "ARCHIVAL TIPS",
+        title: "Why Candid Everyday Photos Hold Stronger Emotional Weight",
+        date: "November 28, 2026",
+        excerpt: "Mirror selfies, school uniform snapshots, and hangouts remind us of how life actually felt.",
+        full: "When we look back at school milestones or casual moments with friends, unscripted snapshots act as a bridge across time. Unlike posed studio portraits, candid capsules preserve the real energy of the day."
+      },
+      {
+        tag: "CURATOR'S NOTE",
+        title: "How to Write a Letter to Your Future Self",
+        date: "November 12, 2026",
+        excerpt: "Three prompts to capture who you are right now before life moves into its next chapter.",
+        full: "Start by describing the small details: the song stuck in your head, the people beside you, and one quiet hope for the future. Seal it and let your future self rediscover your voice."
+      },
+      {
+        tag: "EXHIBITION",
+        title: "Inside the Three Wings: Old Masters, Modern Art & Old Celebrations",
+        date: "October 30, 2026",
+        excerpt: "How our community organizes collective memory across eras and milestones.",
+        full: "Old Masters honors personal portraits; Modern Art highlights expressive candid frames; Old Celebrations cherishes unforgettable group victories and school milestones."
+      }
+    ];
+
+    const SHOP_ITEMS = [
+      {
+        id: "prod-1",
+        name: "Brass Heritage Time Capsule Cylinder",
+        price: 1850,
+        tag: "BESTSELLER",
+        image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
+        desc: "Engraved waterproof solid brass cylinder with archival acid-free parchment scrolls."
+      },
+      {
+        id: "prod-2",
+        name: "Retro 35mm Disposable Film Camera (27 Exp.)",
+        price: 790,
+        tag: "ANALOG",
+        image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80",
+        desc: "Pre-loaded with warm-tone ISO 400 color film—no previews, just pure anticipation."
+      },
+      {
+        id: "prod-3",
+        name: "Linen-Bound 'Letters to 2036' Journal",
+        price: 650,
+        tag: "STATIONERY",
+        image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
+        desc: "Gold-foil stamped maroon linen hardcover with 10 dated envelopes for annual reflections."
+      }
+    ];
+
+    let state = {
+      page: "home",
+      selectedWing: "All",
+      searchQuery: "",
+      memories: JSON.parse(localStorage.getItem("tc_memories_v3")) || DEFAULT_MEMORIES,
+      profile: JSON.parse(localStorage.getItem("tc_profile_v3")) || null,
+      cart: JSON.parse(localStorage.getItem("tc_cart_v3")) || [],
+      events: EVENTS_DATA,
+      uploadedDataUrl: "",
+      swapTargetId: null
+    };
+
+    function saveState() {
+      localStorage.setItem("tc_memories_v3", JSON.stringify(state.memories));
+      localStorage.setItem("tc_profile_v3", JSON.stringify(state.profile));
+      localStorage.setItem("tc_cart_v3", JSON.stringify(state.cart));
+      updateHeaderIndicators();
+    }
+
+    function updateHeaderIndicators() {
+      const badge = document.getElementById("profile-badge");
+      if (state.profile && state.profile.handle) {
+        badge.classList.add("logged-in");
+      } else {
+        badge.classList.remove("logged-in");
+      }
+
+      const cartPill = document.getElementById("cart-indicator");
+      const cartCount = document.getElementById("cart-count");
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      if (totalItems > 0) {
+        cartPill.classList.remove("hidden");
+        cartCount.textContent = totalItems;
+      } else {
+        cartPill.classList.add("hidden");
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    function navigate(page, wingFilter = null) {
+      state.page = page;
+      if (wingFilter) {
+        state.selectedWing = wingFilter;
+      } else if (page === "collections") {
+        state.selectedWing = "All";
+      }
+
+      document.querySelectorAll(".nav-link").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === page);
+      });
+
+      const hero = document.getElementById("hero-banner");
+      if (page === "home") {
+        hero.classList.remove("hidden");
+      } else {
+        hero.classList.add("hidden");
+      }
+
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function render() {
+      const container = document.getElementById("app-content");
+      switch (state.page) {
+        case "home":
+          container.innerHTML = renderHome();
+          break;
+        case "about":
+          container.innerHTML = renderAbout();
+          break;
+        case "collections":
+          container.innerHTML = renderCollections();
+          break;
+        case "events":
+          container.innerHTML = renderEvents();
+          break;
+        case "blog":
+          container.innerHTML = renderBlog();
+          break;
+        case "shop":
+          container.innerHTML = renderShop();
+          break;
+        case "contact":
+          container.innerHTML = renderContact();
+          break;
+      }
+    }
+
+    function isCapsuleLocked(mem) {
+      if (!mem.unlockDate) return false;
+      const today = new Date().toISOString().split("T")[0];
+      return mem.unlockDate > today;
+    }
+
+    function triggerQuickSwap(e, id) {
+      e.stopPropagation();
+      state.swapTargetId = id;
+      document.getElementById("quick-swap-input").click();
+    }
+
+    function handleQuickSwapFile(e) {
+      const file = e.target.files[0];
+      if (!file || !state.swapTargetId) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const mem = state.memories.find(m => m.id === state.swapTargetId);
+        if (mem) {
+          mem.image = evt.target.result;
+          saveState();
+          render();
+          showToast(`Updated photo for ${mem.username}!`);
+        }
+        state.swapTargetId = null;
+        e.target.value = "";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderMemoryCard(mem) {
+      const locked = isCapsuleLocked(mem);
+      return `
+        <article class="memory-card" onclick="openMemoryDetail('${mem.id}')">
+          <div class="memory-photo-wrap">
+            <img
+              class="memory-photo"
+              src="${mem.image}"
+              alt="${escapeHtml(mem.title)}"
+              loading="lazy"
+              onerror="this.onerror=null; this.src='https://placehold.co/800x600/F3E8D2/5A1B13?text=Click+Change+Photo+to+Load+${encodeURIComponent(mem.username)}';"
+            />
+            <button class="swap-photo-btn" onclick="triggerQuickSwap(event, '${mem.id}')" title="Pick photo file from device">
+              &#128247; Change Photo
+            </button>
+            ${locked ? `
+              <div class="capsule-sealed-overlay">
+                <span class="capsule-sealed-badge">&#128274; Sealed Time Capsule</span>
+                <strong class="font-serif" style="font-size: 1.2rem;">${escapeHtml(mem.title)}</strong>
+                <span style="font-size: 0.8rem; opacity: 0.9; margin-top: 0.25rem;">Unlocks on ${mem.unlockDate}</span>
+              </div>
+            ` : ``}
+          </div>
+          <div class="memory-meta">
+            <div class="uploader-info">
+              <span class="uploader-avatar">
+                <svg viewBox="0 0 24 24"><path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/></svg>
+              </span>
+              <span>Uploaded by ${escapeHtml(mem.username)}</span>
+            </div>
+            <button class="heart-btn ${mem.liked ? 'liked' : ''}" onclick="toggleLike(event, '${mem.id}')" title="Appreciate memory">
+              <span>${mem.liked ? '&#9829;' : '&#9825;'}</span>
+              <span>${mem.likes}</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHome() {
+      const wings = ["Old Masters", "Modern Art", "Old Celebrations"];
+      return `
+        <section class="gallery-columns" aria-label="Curated Gallery Wings">
+          ${wings.map(wing => {
+            const items = state.memories.filter(m => m.wing === wing).slice(0, 4);
+            return `
+              <div class="gallery-wing">
+                <div class="wing-header" onclick="navigate('collections', '${wing}')">
+                  <h2 class="wing-title">${wing}</h2>
+                  <span class="wing-arrow" aria-hidden="true">&rarr;</span>
+                </div>
+                <div class="wing-cards">
+                  ${items.map(renderMemoryCard).join("")}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </section>
+      `;
+    }
+
+    function renderCollections() {
+      const wings = ["All", "Old Masters", "Modern Art", "Old Celebrations"];
+      const filtered = state.memories.filter(m => {
+        const matchWing = state.selectedWing === "All" || m.wing === state.selectedWing;
+        const q = state.searchQuery.toLowerCase();
+        const matchQuery = !q || m.title.toLowerCase().includes(q) || m.username.toLowerCase().includes(q) || m.story.toLowerCase().includes(q);
+        return matchWing && matchQuery;
+      });
+
+      return `
+        <div class="page-header">
+          <h2>Permanent &amp; Community Collections</h2>
+          <p>Browse every archived photograph across our three wings or seal a new moment into the vault.</p>
+        </div>
+
+        <div class="section-toolbar">
+          <div class="filter-pills">
+            ${wings.map(w => `
+              <button class="pill-btn ${state.selectedWing === w ? 'active' : ''}" onclick="setWingFilter('${w}')">${w}</button>
+            `).join("")}
+          </div>
+          <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+            <input
+              class="search-input"
+              type="search"
+              placeholder="Search handle, title, or story..."
+              value="${escapeHtml(state.searchQuery)}"
+              oninput="setSearchQuery(this.value)"
+            />
+            <button class="btn-primary" onclick="openCreateModal()">+ Add Memory</button>
+          </div>
+        </div>
+
+        ${filtered.length === 0 ? `
+          <div class="card-box" style="text-align: center; padding: 3rem;">
+            <p style="color: var(--ink-muted); margin-bottom: 1rem;">No memories matched your current filter.</p>
+            <button class="btn-outline" onclick="setWingFilter('All'); setSearchQuery('');">Reset Filters</button>
+          </div>
+        ` : `
+          <div class="grid-3">
+            ${filtered.map(renderMemoryCard).join("")}
+          </div>
+        `}
+      `;
+    }
+
+    function renderAbout() {
+      return `
+        <div class="page-header">
+          <h2>About Time Capsule</h2>
+          <p>A living digital museum dedicated to the ordinary, luminous moments worth carrying into the future.</p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 2.5rem;">
+          <div class="card-box">
+            <div>
+              <span class="card-tag">Our Philosophy</span>
+              <h3 class="font-serif" style="font-size: 1.7rem; color: var(--maroon); margin-bottom: 0.75rem;">
+                Curating Life Like Fine Art
+              </h3>
+              <p style="color: var(--ink-muted); margin-bottom: 1rem;">
+                Every school milestone, candid portrait, and group celebration deserves the reverence of a classical gallery wall. Time Capsule bridges nostalgic warmth with future-dated digital vaults.
+              </p>
+              <p style="color: var(--ink-muted);">
+                Whether you exhibit a photograph publicly today or lock it until a milestone year, your story remains safely preserved.
+              </p>
+            </div>
+            <div style="margin-top: 1.5rem;">
+              <button class="btn-primary" onclick="openCreateModal()">+ Create Your Capsule</button>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <div>
+              <span class="card-tag">The Three Wings</span>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem; margin-top: 0.5rem;">
+                <li>
+                  <strong style="color: var(--maroon);">Old Masters:</strong>
+                  <span style="color: var(--ink-muted);"> Personal portraits, mirror snapshots, and timeless moments.</span>
+                </li>
+                <li>
+                  <strong style="color: var(--maroon);">Modern Art:</strong>
+                  <span style="color: var(--ink-muted);"> Expressive frames, evening hangouts, and everyday candids.</span>
+                </li>
+                <li>
+                  <strong style="color: var(--maroon);">Old Celebrations:</strong>
+                  <span style="color: var(--ink-muted);"> Cherished school milestones, competitions, and group memories.</span>
+                </li>
+              </ul>
+            </div>
+            <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem;">
+              Need curatorial assistance? Call our desk directly at <strong><a href="tel:09176840515" style="color: var(--maroon);">09176840515</a></strong>.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEvents() {
+      return `
+        <div class="page-header">
+          <h2>Gallery Gatherings &amp; Sealing Nights</h2>
+          <p>Join fellow memory keepers for seasonal capsule ceremonies and analog preservation workshops.</p>
+        </div>
+
+        <div class="grid-3">
+          ${state.events.map(ev => `
+            <div class="card-box">
+              <div>
+                <span class="card-tag">${ev.date}</span>
+                <h3 class="font-serif" style="font-size: 1.55rem; color: var(--maroon); margin-bottom: 0.45rem;">${ev.title}</h3>
+                <p style="font-size: 0.85rem; font-weight: 600; color: var(--ink); margin-bottom: 0.65rem;">&#128205; ${ev.location}</p>
+                <p style="color: var(--ink-muted); font-size: 0.92rem; margin-bottom: 1.35rem;">${ev.desc}</p>
+              </div>
+              <button class="${ev.rsvped ? 'btn-outline' : 'btn-primary'}" onclick="toggleRsvp('${ev.id}')">
+                ${ev.rsvped ? '&#10003; Reserved Seat' : 'Reserve Free Pass'}
+              </button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderBlog() {
+      return `
+        <div class="page-header">
+          <h2>The Archivist's Journal</h2>
+          <p>Essays on memory keeping, candid photography, and writing to the future.</p>
+        </div>
+
+        <div class="grid-3">
+          ${BLOG_POSTS.map((post, idx) => `
+            <article class="card-box">
+              <div>
+                <span class="card-tag">${post.tag}</span>
+                <h3 class="font-serif" style="font-size: 1.55rem; color: var(--maroon); margin-bottom: 0.4rem;">${post.title}</h3>
+                <p style="font-size: 0.8rem; color: var(--ink-muted); margin-bottom: 0.85rem;">${post.date}</p>
+                <p style="color: var(--ink-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">${post.excerpt}</p>
+              </div>
+              <button class="btn-outline" onclick="openArticleModal(${idx})">Read Full Essay &rarr;</button>
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderShop() {
+      return `
+        <div class="page-header">
+          <h2>Museum Gift Shop</h2>
+          <p>Tangible vessels, 35mm film cameras, and linen journals crafted to outlast decades.</p>
+        </div>
+
+        <div class="grid-3">
+          ${SHOP_ITEMS.map(item => `
+            <div class="card-box" style="padding: 0; overflow: hidden;">
+              <img src="${item.image}" alt="${item.name}" style="width: 100%; height: 210px; object-fit: cover;" />
+              <div style="padding: 1.5rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between;">
+                <div>
+                  <span class="card-tag">${item.tag}</span>
+                  <h3 class="font-serif" style="font-size: 1.45rem; color: var(--maroon); margin-bottom: 0.4rem;">${item.name}</h3>
+                  <p style="color: var(--ink-muted); font-size: 0.88rem; margin-bottom: 1rem;">${item.desc}</p>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 0.85rem; border-top: 1px solid var(--border);">
+                  <strong style="font-size: 1.15rem; color: var(--ink);">&#8369;${item.price.toLocaleString()}</strong>
+                  <button class="btn-primary" onclick="addToCart('${item.id}')">Add to Bag</button>
+                </div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderContact() {
+      return `
+        <div class="page-header">
+          <h2>Contact the Curator Desk</h2>
+          <p>Reach out for private capsule commissions, exhibition inquiries, or archival support.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="contact-highlight-card">
+            <span class="card-tag" style="background: var(--gold); color: var(--maroon-dark);">Direct Hotline</span>
+            <h3 class="font-serif" style="font-size: 2rem; color: var(--white); margin-bottom: 0.5rem;">
+              Speak With Our Archival Team
+            </h3>
+            <p style="opacity: 0.9; font-size: 0.95rem;">
+              Have questions about sealing a physical or digital time capsule, booking a group gallery tour, or recovering an archived memory? Call or text our direct line anytime.
+            </p>
+
+            <div class="phone-banner">
+              <div>
+                <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85;">Official Contact Number</div>
+                <a href="tel:09176840515" class="phone-number-display">09176840515</a>
+              </div>
+              <div style="display: flex; gap: 0.5rem;">
+                <a href="tel:09176840515" class="btn-primary" style="background: var(--gold); color: var(--maroon-dark);">
+                  &#9742; Call Now
+                </a>
+                <button class="btn-outline" style="border-color: var(--gold); color: var(--gold);" onclick="copyPhoneNumber()">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.9rem; opacity: 0.92;">
+              <div><strong>Gallery Hours:</strong> Monday – Sunday, 9:00 AM – 8:00 PM</div>
+              <div><strong>SMS &amp; Viber Support:</strong> 09176840515</div>
+              <div><strong>Curator Desk:</strong> curator@timecapsule.gallery</div>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <h3 class="font-serif" style="font-size: 1.7rem; color: var(--maroon); margin-bottom: 0.35rem;">Send a Message</h3>
+            <p style="color: var(--ink-muted); font-size: 0.88rem; margin-bottom: 1.25rem;">
+              Leave a note below or reach us faster at <strong>09176840515</strong>.
+            </p>
+            <form onsubmit="handleContactSubmit(event)">
+              <div class="form-group">
+                <label for="contact-name">Your Name</label>
+                <input id="contact-name" class="form-control" type="text" placeholder="Your Name" required />
+              </div>
+              <div class="form-group">
+                <label for="contact-phone">Your Phone or Email</label>
+                <input id="contact-phone" class="form-control" type="text" placeholder="0917... or you@example.com" required />
+              </div>
+              <div class="form-group">
+                <label for="contact-msg">Inquiry</label>
+                <textarea id="contact-msg" class="form-control" rows="4" placeholder="Tell us about the memory or event you'd like to plan..." required></textarea>
+              </div>
+              <button type="submit" class="btn-primary" style="width: 100%;">Send Inquiry to Curator</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function setWingFilter(wing) {
+      state.selectedWing = wing;
+      render();
+    }
+
+    function setSearchQuery(q) {
+      state.searchQuery = q;
+      render();
+    }
+
+    function toggleLike(e, id) {
+      e.stopPropagation();
+      const mem = state.memories.find(m => m.id === id);
+      if (!mem) return;
+      mem.liked = !mem.liked;
+      mem.likes += mem.liked ? 1 : -1;
+      saveState();
+      render();
+    }
+
+    function openMemoryDetail(id) {
+      const mem = state.memories.find(m => m.id === id);
+      if (!mem) return;
+      const locked = isCapsuleLocked(mem);
+      const body = document.getElementById("detail-modal-body");
+
+      if (locked) {
+        body.innerHTML = `
+          <button class="modal-close" onclick="closeModal('detail-modal')">&times;</button>
+          <div style="text-align: center; padding: 1.5rem 0.5rem;">
+            <span class="card-tag">&#128274; Time-Locked Capsule</span>
+            <h2 class="font-serif" style="font-size: 2rem; color: var(--maroon); margin: 0.5rem 0;">${escapeHtml(mem.title)}</h2>
+            <p style="color: var(--ink-muted); margin-bottom: 1.25rem;">
+              Sealed by <strong>${escapeHtml(mem.username)}</strong> in the <strong>${mem.wing}</strong> wing.
+            </p>
+            <div style="background: var(--maroon); color: var(--gold); padding: 1.25rem; border-radius: 12px; margin-bottom: 1.25rem;">
+              <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cream);">Scheduled Opening Date</div>
+              <div class="font-display" style="font-size: 2rem; margin-top: 0.25rem;">${mem.unlockDate}</div>
+            </div>
+            <button class="btn-outline" onclick="unlockEarly('${mem.id}')">Preview Capsule Early (Curator Override)</button>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <button class="modal-close" onclick="closeModal('detail-modal')">&times;</button>
+          <span class="card-tag">${mem.wing} &bull; ${escapeHtml(mem.year)}</span>
+          <h2 class="font-serif" style="font-size: 2rem; color: var(--maroon); margin-bottom: 0.75rem;">${escapeHtml(mem.title)}</h2>
+          <img src="${mem.image}" alt="${escapeHtml(mem.title)}" style="width: 100%; max-height: 400px; object-fit: contain; background: #1E1613; border-radius: 10px; margin-bottom: 1rem;" />
+          <p style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.28rem; line-height: 1.6; color: var(--ink); margin-bottom: 1.25rem;">
+            "${escapeHtml(mem.story)}"
+          </p>
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 0.5rem;">
+            <span style="font-size: 0.88rem; color: var(--ink-muted);">Uploaded by <strong>${escapeHtml(mem.username)}</strong></span>
+            <div style="display: flex; gap: 0.5rem;">
+              <button class="btn-outline" onclick="triggerQuickSwap(event, '${mem.id}')">&#128247; Replace Photo</button>
+              <button class="btn-primary" onclick="toggleLike(event, '${mem.id}'); openMemoryDetail('${mem.id}')">
+                ${mem.liked ? '&#9829; Appreciated' : '&#9825; Appreciate'} (${mem.likes})
+              </button>
+            </div>
+          </div>
+        `;
+      }
+      openModal("detail-modal");
+    }
+
+    function unlockEarly(id) {
+      const mem = state.memories.find(m => m.id === id);
+      if (mem) {
+        mem.unlockDate = "";
+        saveState();
+        render();
+        openMemoryDetail(id);
+        showToast("Time capsule unsealed!");
+      }
+    }
+
+    function openCreateModal() {
+      state.uploadedDataUrl = "";
+      document.getElementById("create-memory-form").reset();
+      document.getElementById("preview-box").classList.add("hidden");
+      if (state.profile && state.profile.handle) {
+        document.getElementById("mem-username").value = state.profile.handle;
+      }
+      openModal("create-modal");
+    }
+
+    function handleFilePreview(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        state.uploadedDataUrl = evt.target.result;
+        document.getElementById("mem-preview-img").src = evt.target.result;
+        document.getElementById("preview-box").classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleCreateMemory(e) {
+      e.preventDefault();
+      if (!state.uploadedDataUrl) {
+        showToast("Please select a photo file to upload.");
+        return;
+      }
+      let handle = document.getElementById("mem-username").value.trim();
+      if (!handle.startsWith("@")) handle = "@" + handle;
+
+      const newMem = {
+        id: "mem-" + Date.now(),
+        wing: document.getElementById("mem-wing").value,
+        title: document.getElementById("mem-title").value.trim(),
+        username: handle,
+        year: document.getElementById("mem-year").value.trim(),
+        image: state.uploadedDataUrl,
+        story: document.getElementById("mem-story").value.trim(),
+        likes: 1,
+        liked: true,
+        unlockDate: document.getElementById("mem-unlock").value
+      };
+
+      state.memories.unshift(newMem);
+      saveState();
+      closeModal("create-modal");
+      render();
+      showToast(newMem.unlockDate ? `Capsule sealed until ${newMem.unlockDate}!` : "Memory added to the gallery!");
+    }
+
+    function openProfileModal() {
+      if (state.profile) {
+        document.getElementById("profile-handle-input").value = state.profile.handle || "";
+        document.getElementById("profile-bio-input").value = state.profile.bio || "";
+      }
+      openModal("profile-modal");
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      let handle = document.getElementById("profile-handle-input").value.trim();
+      if (!handle.startsWith("@")) handle = "@" + handle;
+      state.profile = {
+        handle,
+        bio: document.getElementById("profile-bio-input").value.trim()
+      };
+      saveState();
+      closeModal("profile-modal");
+      showToast(`Welcome back, ${handle}`);
+    }
+
+    function toggleRsvp(id) {
+      const ev = state.events.find(item => item.id === id);
+      if (!ev) return;
+      ev.rsvped = !ev.rsvped;
+      render();
+      showToast(ev.rsvped ? "Seat reserved! Call 09176840515 for group passes." : "Reservation cancelled.");
+    }
+
+    function openArticleModal(idx) {
+      const post = BLOG_POSTS[idx];
+      const body = document.getElementById("detail-modal-body");
+      body.innerHTML = `
+        <button class="modal-close" onclick="closeModal('detail-modal')">&times;</button>
+        <span class="card-tag">${post.tag}</span>
+        <h2 class="font-serif" style="font-size: 2rem; color: var(--maroon); margin-bottom: 0.35rem;">${post.title}</h2>
+        <p style="font-size: 0.82rem; color: var(--ink-muted); margin-bottom: 1.25rem;">${post.date}</p>
+        <p style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.25rem; line-height: 1.65; color: var(--ink); margin-bottom: 1rem;">
+          ${post.excerpt}
+        </p>
+        <p style="color: var(--ink-muted); line-height: 1.7;">${post.full}</p>
+      `;
+      openModal("detail-modal");
+    }
+
+    function addToCart(prodId) {
+      const product = SHOP_ITEMS.find(p => p.id === prodId);
+      if (!product) return;
+      const existing = state.cart.find(c => c.id === prodId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ ...product, qty: 1 });
+      }
+      saveState();
+      showToast(`Added "${product.name}" to your bag.`);
+    }
+
+    function openCartModal() {
+      const container = document.getElementById("cart-items-container");
+      if (state.cart.length === 0) {
+        container.innerHTML = `<p style="color: var(--ink-muted);">Your capsule bag is currently empty.</p>`;
+      } else {
+        const total = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+        container.innerHTML = `
+          <div style="display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.25rem;">
+            ${state.cart.map(item => `
+              <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border);">
+                <div>
+                  <strong style="font-size: 0.92rem;">${item.name}</strong>
+                  <div style="font-size: 0.82rem; color: var(--ink-muted);">Qty: ${item.qty} &times; &#8369;${item.price.toLocaleString()}</div>
+                </div>
+                <button class="btn-outline" style="padding: 0.25rem 0.6rem; font-size: 0.78rem;" onclick="removeFromCart('${item.id}')">Remove</button>
+              </div>
+            `).join("")}
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+            <span>Total</span>
+            <strong style="font-size: 1.25rem; color: var(--maroon);">&#8369;${total.toLocaleString()}</strong>
+          </div>
+          <button class="btn-primary" style="width: 100%;" onclick="checkoutCart()">Complete Order &amp; Confirm via SMS (09176840515)</button>
+        `;
+      }
+      openModal("cart-modal");
+    }
+
+    function removeFromCart(id) {
+      state.cart = state.cart.filter(i => i.id !== id);
+      saveState();
+      openCartModal();
+    }
+
+    function checkoutCart() {
+      state.cart = [];
+      saveState();
+      closeModal("cart-modal");
+      showToast("Order received! Our curator desk (09176840515) will confirm dispatch.");
+    }
+
+    function copyPhoneNumber() {
+      navigator.clipboard.writeText("09176840515").then(() => {
+        showToast("Copied 09176840515 to clipboard!");
+      });
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast("Message sent! For urgent inquiries, call or text 09176840515.");
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    updateHeaderIndicators();
+    render();
+  </script>
+</body>
+</html>
